@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { COURSE_SUMMARY } from '../data/bootcampData';
 import aiChipBg from '../assets/images/ai_chip_original_bg_1785136173674.jpg';
 import { ScrollReveal } from './ScrollReveal';
 import { CONSULTATION_URL, handlePhoneClick } from '../utils/navigation';
+import { fetchScheduleFromSheet } from '../utils/sheetSchedule';
 import {
   Sparkles,
   MapPin,
@@ -24,6 +25,32 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenApplication, onOpenCalculator }) => {
+  const [liveSchedule, setLiveSchedule] = useState<string | null>(null);
+  const [isLoadingSchedule, setIsLoadingSchedule] = useState<boolean>(true);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetchScheduleFromSheet(controller.signal)
+      .then((value) => {
+        if (value) {
+          setLiveSchedule(value);
+        }
+      })
+      .catch((err) => {
+        if (err?.name !== 'AbortError') {
+          // Keep fallback COURSE_SUMMARY.duration on network error
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setIsLoadingSchedule(false);
+        }
+      });
+
+    return () => controller.abort();
+  }, []);
+
   return (
     <section id="hero" className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden w-full max-w-full">
       {/* AI Chip Tech Background Image & Edge Blending */}
@@ -109,7 +136,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenApplication, onO
                   </div>
                   <div>
                     <span className="text-xs font-medium text-gray-400 block">개강일정</span>
-                    <span className="text-sm font-bold text-white">{COURSE_SUMMARY.duration}</span>
+                    <span className="text-sm font-bold text-white whitespace-pre-line">
+                      {isLoadingSchedule ? '일정 확인 중...' : (liveSchedule ?? COURSE_SUMMARY.duration)}
+                    </span>
                   </div>
                 </div>
 
