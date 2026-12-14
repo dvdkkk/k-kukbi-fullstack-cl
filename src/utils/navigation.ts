@@ -33,15 +33,11 @@ export const isMobileDevice = (): boolean => {
  * Handles phone number click according to platform:
  * - PC / Desktop: opens Naver form consultation URL in a new window
  * - Mobile: dials phone number directly via tel: protocol
- * - If phone number is empty/absent: does nothing
  */
 export const handlePhoneClick = (
   e: React.MouseEvent<HTMLElement>,
   phoneNumber: string = '1661-9420'
 ) => {
-  if (!phoneNumber || !phoneNumber.trim()) {
-    return;
-  }
   e.preventDefault();
   if (isMobileDevice()) {
     const cleanNumber = phoneNumber.replace(/[^0-9]/g, '');

@@ -12,16 +12,16 @@ export const FastInquirySection: React.FC<FastInquirySectionProps> = () => {
     <section id="fast-inquiry" className="bg-[#ffcc00] text-black py-16 md:py-24 relative overflow-hidden w-full max-w-full">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal direction="up" distance={30}>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
-            {/* LEFT COLUMN (Element 2): Catchy Banner Text & Contact Details */}
-            <div className="flex flex-col justify-center">
+            {/* LEFT COLUMN: Catchy Banner Text & Contact Details */}
+            <div className="lg:col-span-6 flex flex-col justify-center">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/10 border border-black/20 text-black text-xs font-black mb-4 w-fit">
                 <Sparkles className="w-3.5 h-3.5 fill-black" />
                 <span>국비지원 1:1 맞춤 교육상담</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl xl:text-5xl font-black text-black leading-[1.25] tracking-tight mb-6">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-black leading-[1.25] tracking-tight mb-6">
                 망설이지 마세요.<br />
                 국비교육 전문가가<br />
                 친절하게 안내해드립니다.
@@ -35,7 +35,7 @@ export const FastInquirySection: React.FC<FastInquirySectionProps> = () => {
               </p>
 
               {/* Info Contact List */}
-              <div className="space-y-4 sm:space-y-5 mb-8">
+              <div className="space-y-5 mb-8">
                 {/* Phone Block: PC opens Naver Form in new tab, Mobile dials directly */}
                 <div className="flex items-center gap-4 bg-black/5 p-3.5 sm:p-4 rounded-2xl border border-black/10">
                   <div className="w-12 h-12 rounded-full bg-black text-[#ffcc00] flex items-center justify-center shrink-0 shadow-md">
@@ -44,7 +44,9 @@ export const FastInquirySection: React.FC<FastInquirySectionProps> = () => {
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-bold text-black/70">전화 문의</span>
-                      
+                      <span className="text-[10px] font-bold bg-black text-white px-2 py-0.5 rounded-full">
+                        PC: 상담신청 / 모바일: 바로연결
+                      </span>
                     </div>
                     <a
                       href={CONSULTATION_URL}
@@ -78,11 +80,11 @@ export const FastInquirySection: React.FC<FastInquirySectionProps> = () => {
               </p>
             </div>
 
-            {/* RIGHT COLUMN (Element 1): Consultation CTA Card side-by-side */}
-            <div className="flex flex-col justify-center w-full">
+            {/* RIGHT COLUMN: New Prominent Consultation CTA Card (Side-by-side with text) */}
+            <div className="lg:col-span-6">
               <div
                 id="fast-inquiry-form"
-                className="bg-white text-gray-900 rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl border-2 border-black/10 w-full max-w-xl mx-auto md:ml-auto md:mr-0 relative overflow-hidden transition-all hover:shadow-[0_20px_50px_rgba(0,0,0,0.25)]"
+                className="bg-white text-gray-900 rounded-3xl p-6 sm:p-10 shadow-2xl border-2 border-black/10 max-w-xl mx-auto relative overflow-hidden transition-all hover:shadow-[0_20px_50px_rgba(0,0,0,0.25)]"
               >
                 {/* Decorative Top Accent */}
                 <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-black via-gray-800 to-black"></div>
@@ -117,7 +119,7 @@ export const FastInquirySection: React.FC<FastInquirySectionProps> = () => {
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                     <span className="text-xs sm:text-sm font-bold text-gray-800">
-                      매월 최대 80만원 훈련장려금 수령 대상 여부 안내
+                      매월 최대 30 ~ 80만원 훈련장려금 수령 대상 여부 안내
                     </span>
                   </div>
                   <div className="flex items-start gap-3">

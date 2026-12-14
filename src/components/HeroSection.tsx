@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import { COURSE_SUMMARY } from '../data/bootcampData';
+import React, { useEffect, useState } from 'react';
+import { COURSE_SUMMARY, getPageCourseSummary } from '../data/bootcampData';
 import aiChipBg from '../assets/images/ai_chip_original_bg_1785136173674.jpg';
 import { ScrollReveal } from './ScrollReveal';
 import { CONSULTATION_URL, handlePhoneClick } from '../utils/navigation';
-import { fetchScheduleFromSheet } from '../utils/sheetSchedule';
+import { fetchScheduleD8 } from '../utils/googleSheetSchedule';
 import {
   Sparkles,
   MapPin,
@@ -25,30 +25,19 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenApplication, onOpenCalculator }) => {
-  const [liveSchedule, setLiveSchedule] = useState<string | null>(null);
-  const [isLoadingSchedule, setIsLoadingSchedule] = useState<boolean>(true);
+  const courseSummary = getPageCourseSummary();
+  const [liveSchedule, setLiveSchedule] = useState<string>(courseSummary.duration);
 
   useEffect(() => {
-    const controller = new AbortController();
-
-    fetchScheduleFromSheet(controller.signal)
-      .then((value) => {
-        if (value) {
-          setLiveSchedule(value);
-        }
-      })
-      .catch((err) => {
-        if (err?.name !== 'AbortError') {
-          // Keep fallback COURSE_SUMMARY.duration on network error
-        }
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) {
-          setIsLoadingSchedule(false);
-        }
-      });
-
-    return () => controller.abort();
+    let isMounted = true;
+    fetchScheduleD8(courseSummary.duration).then((value) => {
+      if (isMounted && value) {
+        setLiveSchedule(value);
+      }
+    });
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   return (
@@ -78,7 +67,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenApplication, onO
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-6">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#c5a47e]/10 border border-[#c5a47e]/30 text-[#f7e7ce] text-xs font-semibold">
               <TrendingUp className="w-3.5 h-3.5 text-[#c5a47e]" />
-              <span>{COURSE_SUMMARY.campus}</span>
+              <span>{courseSummary.campus}</span>
             </div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
               <Zap className="w-3.5 h-3.5" />
@@ -90,13 +79,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenApplication, onO
           <div className="text-center lg:text-left max-w-4xl mx-auto lg:mx-0">
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15] mb-4">
               <span className="text-gradient-gold block whitespace-pre-line">
-                {COURSE_SUMMARY.title}
+                {courseSummary.title}
               </span>
             </h1>
 
             <div className="p-4 sm:p-5 rounded-2xl bg-[#12141a]/90 border border-[#c5a47e]/20 mb-8 backdrop-blur-md glow-gold shadow-2xl">
               <p className="text-lg sm:text-xl font-bold text-gray-100 leading-snug">
-                {COURSE_SUMMARY.courseTitle}
+                {courseSummary.courseTitle}
               </p>
             </div>
           </div>
@@ -136,9 +125,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenApplication, onO
                   </div>
                   <div>
                     <span className="text-xs font-medium text-gray-400 block">개강일정</span>
-                    <span className="text-sm font-bold text-white whitespace-pre-line">
-                      {isLoadingSchedule ? '일정 확인 중...' : (liveSchedule ?? COURSE_SUMMARY.duration)}
-                    </span>
+                    <span className="text-sm font-bold text-white whitespace-pre-line">{liveSchedule}</span>
                   </div>
                 </div>
 
@@ -221,7 +208,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenApplication, onO
                   '소수 정예 25명 밀착 코칭',
                   '100% 오프라인 실무 집중 훈련',
                   '1:1 이력서 첨삭 및 기업 매칭',
-                  '최대 월 80만원 훈련장려금 지급'
+                  '최대 월 30 ~ 80만원 훈련장려금 지급'
                 ].map((item, idx) => (
                   <li key={idx} className="flex items-center gap-2.5 text-xs text-gray-200">
                     <CheckCircle2 className="w-4 h-4 text-[#c5a47e] shrink-0" />
